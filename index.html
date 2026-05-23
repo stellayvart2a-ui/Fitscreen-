@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>FitScreen - Gagne ton temps d'écran</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="data:application/json,%7B%22name%22%3A%22FitScreen%22%2C%22short_name%22%3A%22FitScreen%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%7D">
+</head>
+<body>
+    <!-- ÉCRAN DE VERROUILLAGE -->
+    <div id="lockScreen" class="screen active">
+        <div class="lock-content">
+            <div class="lock-icon">🔒</div>
+            <h1>Temps d'écran épuisé</h1>
+            <p class="lock-subtitle">Fais du sport pour débloquer</p>
+            
+            <div class="timer-display">
+                <span id="earnedMinutes">0</span>
+                <span class="timer-label">minutes gagnées</span>
+            </div>
+            
+            <!-- SÉLECTION D'EXERCICE SUR L'ÉCRAN DE VERROU -->
+            <div class="exercise-selection">
+                <p class="selection-title">Choisis ton exercice :</p>
+                <div class="exercise-cards">
+                    <div class="exercise-card selected" data-exercise="pushups">
+                        <span class="exercise-emoji">💪</span>
+                        <span class="exercise-name">Pompes</span>
+                        <span class="exercise-value">5 min/rep</span>
+                    </div>
+                    <div class="exercise-card" data-exercise="situps">
+                        <span class="exercise-emoji">🦾</span>
+                        <span class="exercise-name">Abdos</span>
+                        <span class="exercise-value">4 min/rep</span>
+                    </div>
+                    <div class="exercise-card" data-exercise="pullups">
+                        <span class="exercise-emoji">🏋️</span>
+                        <span class="exercise-name">Tractions</span>
+                        <span class="exercise-value">5 min/rep</span>
+                    </div>
+                    <div class="exercise-card" data-exercise="running">
+                        <span class="exercise-emoji">🏃</span>
+                        <span class="exercise-name">Course/Marche</span>
+                        <span class="exercise-value">10 min/km</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button id="startWorkout" class="btn-primary">
+                🏋️ COMMENCER L'EXERCICE
+            </button>
+        </div>
+    </div>
+
+    <!-- ÉCRAN D'EXERCICE -->
+    <div id="workoutScreen" class="screen">
+        <div class="workout-header">
+            <button id="backBtn" class="btn-back">← Retour</button>
+            <h2 id="exerciseTitle">POMPES</h2>
+            <div class="rep-counter">
+                <span id="repCount">0</span>
+                <span class="rep-label" id="repUnit">répétitions</span>
+            </div>
+        </div>
+
+        <!-- Mode Répétitions (Pompes/Abdos/Tractions) -->
+        <div id="repMode" class="camera-container">
+            <video id="video" autoplay playsinline></video>
+            <canvas id="canvas"></canvas>
+            <div class="camera-overlay">
+                <div id="postureFeedback" class="posture-waiting">📸 Place-toi face à la caméra</div>
+            </div>
+        </div>
+
+        <!-- Mode Course/Marche -->
+        <div id="runMode" class="run-container hidden">
+            <div class="run-stats">
+                <div class="stat-circle">
+                    <span id="distanceDisplay">0.00</span>
+                    <span class="stat-label">kilomètres</span>
+                </div>
+                <div class="stat-circle">
+                    <span id="runEarnedDisplay">0</span>
+                    <span class="stat-label">min gagnées</span>
+                </div>
+            </div>
+            <div class="run-controls">
+                <button id="startRun" class="btn-primary">▶ DÉMARRER LA COURSE</button>
+                <button id="stopRun" class="btn-secondary hidden">⏹ ARRÊTER</button>
+            </div>
+            <p class="run-info">📡 Le GPS doit être activé pour la course/marche</p>
+            <div id="gpsStatus" class="gps-waiting">📍 En attente du signal GPS...</div>
+        </div>
+
+        <div class="exercise-controls">
+            <button id="switchExercise" class="btn-secondary">
+                🔄 Changer : <span id="switchLabel">Abdos</span>
+            </button>
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+            <p class="progress-text">
+                <span id="currentProgress">0</span>/<span id="totalNeeded">10</span> <span id="progressUnit">répétitions</span> pour débloquer
+            </p>
+        </div>
+
+        <div class="earned-summary">
+            <p>⏱️ Temps gagné : <strong id="workoutEarned">0 min</strong></p>
+            <button id="unlockNow" class="btn-unlock" disabled>
+                🔓 DÉBLOQUER (<span id="unlockMinutes">0</span> min)
+            </button>
+        </div>
+    </div>
+
+    <!-- ÉCRAN DÉBLOQUÉ -->
+    <div id="unlockedScreen" class="screen">
+        <div class="unlocked-content">
+            <div class="unlock-icon">🎉</div>
+            <h1>Écran débloqué !</h1>
+            <p class="unlocked-time">⏱️ <span id="grantedTime">0</span> minutes</p>
+            <p class="unlocked-message">Profite de ton temps d'écran, tu l'as mérité !</p>
+            <div class="countdown-timer">
+                <span id="countdown">00:00</span>
+            </div>
+            <button id="useTime" class="btn-primary">
+                📱 UTILISER MON TEMPS
+            </button>
+            <button id="lockAgain" class="btn-secondary">
+                🔒 Verrouiller maintenant
+            </button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
